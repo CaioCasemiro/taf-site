@@ -1,201 +1,782 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1B24">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Plano TAF">
-<title>Plano TAF</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏃%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F3F5F6;--card:#fff;--ink:#0E1B24;--mut:#5B6975;--line:#DDE3E7;--acc:#0B8F80;--accs:#D9F3EF;--yel:#F2C230;--yels:#FDF3CF;--red:#E5484D;--org:#F08A24;--hero:#0E1B24;--heroink:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0A131A;--card:#13212B;--ink:#EAF1F4;--mut:#93A3AF;--line:#25363F;--acc:#2DD4BF;--accs:#0F3A38;--yels:#3A3216;--hero:#13212B}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-main{max-width:520px;margin:0 auto;padding:0 14px}
-.num,h1,h2{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.2px}
-h2{font-size:22px;margin:22px 2px 8px;font-weight:700}
-h3{font-size:15px;margin:14px 2px 6px}
-p{margin:6px 2px}
-.hero{background:var(--hero);color:var(--heroink);margin:0 -14px;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 20px;border-radius:0 0 22px 22px}
-.hero small{color:#9fb3bf;font-size:13px}
-.big{font-size:64px;line-height:.95;font-weight:700;margin:4px 0 2px}
-.big span{font-size:26px;color:#9fb3bf;font-weight:600}
-.lanes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
-.lanes i{height:10px;border-radius:5px;background:#ffffff26}
-.lanes i.on{background:var(--yel)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
-.row{display:flex;align-items:center;gap:12px;padding:13px 14px}
-.chk{width:34px;height:34px;flex:none;border-radius:10px;border:2px solid var(--line);background:transparent;color:transparent;font-size:20px;font-weight:700;display:grid;place-items:center;cursor:pointer}
-.chk.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.row b{display:block;font-size:16px}
-.row em{font-style:normal;color:var(--mut);font-size:13px}
-.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600;margin-left:6px;vertical-align:2px}
-.tag.y{background:var(--yels);color:#8a6a00}
-details{border-top:1px solid var(--line)}
-summary{padding:10px 14px;color:var(--mut);font-size:13px;cursor:pointer}
-.det{padding:0 14px 12px}
-.ex{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.ex:last-child{border:0}.ex span:last-child{font-weight:600;text-align:right;white-space:nowrap}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;margin:0 -14px;padding-left:14px;scrollbar-width:none}
-.chip{flex:none;min-width:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.chip.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.cur{box-shadow:0 0 0 2px var(--yel)}
-.dayh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 2px}
-.dayh b{font-size:17px}.dayh span{color:var(--mut);font-size:13px}
-.light{display:flex;gap:8px;margin:8px 0}
-.light button{flex:1;padding:12px 4px;border-radius:12px;border:2px solid transparent;color:#fff;font:600 14px system-ui;cursor:pointer}
-.light .g{background:#18A957}.light .y{background:#D9A400}.light .r{background:var(--red)}
-.light button.sel{border-color:var(--ink)}
-.msg{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--mut);font-weight:600;font-size:12px}
-tr.now td{background:var(--yels)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.stat .num{font-size:34px;font-weight:700;line-height:1}
-.stat small{color:var(--mut)}
-.wk{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
-.wk:last-child{border:0}
-input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
-.btn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--red);font:600 14px system-ui;cursor:pointer}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:600 12px system-ui;padding:6px 0;cursor:pointer;display:grid;gap:2px;justify-items:center}
-nav button span{font-size:21px;line-height:1}
-nav button.sel{color:var(--acc)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-@media(prefers-reduced-motion:no-preference){.chk{transition:background .15s,transform .1s}.chk:active{transform:scale(.92)}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0E1B24">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Plano TAF">
+    <title>Plano TAF</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏃%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #EEF1F3;
+            --card: #fff;
+            --ink: #0E1B24;
+            --mut: #5B6975;
+            --line: #DCE2E6;
+            --yel: #F2C230;
+            --yels: #FDF3CF;
+            --red: #E5484D;
+            --ok: #12894F
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                --bg: #0A131A;
+                --card: #13212B;
+                --ink: #EAF1F4;
+                --mut: #93A3AF;
+                --line: #25363F;
+                --yels: #3A3216
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        html,
+        body {
+            margin: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px))
+        }
+
+        main {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 0
+        }
+
+        .f,
+        h1,
+        h2 {
+            font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 24px 2px 8px;
+            font-weight: 700
+        }
+
+        p {
+            margin: 6px 2px
+        }
+
+        .mut {
+            color: var(--mut)
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 2px 12px
+        }
+
+        .top b {
+            font-size: 15px
+        }
+
+        .top span {
+            color: var(--mut);
+            font-size: 13px
+        }
+
+        .strip {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px
+        }
+
+        .dp {
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            border-radius: 14px;
+            padding: 8px 0 7px;
+            font: inherit;
+            cursor: pointer;
+            display: grid;
+            justify-items: center;
+            gap: 2px;
+            position: relative
+        }
+
+        .dp small {
+            color: var(--mut);
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .dp .n {
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        .dp .dots {
+            display: flex;
+            gap: 3px;
+            height: 8px;
+            align-items: center
+        }
+
+        .dp .dots i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 2px solid var(--c);
+            background: transparent
+        }
+
+        .dp .dots i.on {
+            background: var(--c)
+        }
+
+        .dp.sel {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink)
+        }
+
+        .dp.sel small {
+            color: var(--bg);
+            opacity: .75
+        }
+
+        .dp.today::after {
+            content: "hoje";
+            position: absolute;
+            bottom: -9px;
+            background: var(--yel);
+            color: #000;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 0 6px;
+            border-radius: 99px
+        }
+
+        .head {
+            margin: 24px 2px 10px
+        }
+
+        .head h1 {
+            font-size: 40px;
+            line-height: 1;
+            margin: 0;
+            font-weight: 700
+        }
+
+        .head p {
+            margin: 4px 0 0;
+            color: var(--mut)
+        }
+
+        .back {
+            border: 0;
+            background: var(--yels);
+            color: var(--ink);
+            font: 600 13px system-ui;
+            padding: 6px 12px;
+            border-radius: 99px;
+            margin-top: 8px;
+            cursor: pointer
+        }
+
+        .sc {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+            border: 1px solid var(--line)
+        }
+
+        .sc header {
+            background: var(--c);
+            color: #fff;
+            padding: 16px 18px 18px
+        }
+
+        .sc .when {
+            font-size: 13px;
+            opacity: .9;
+            font-weight: 600
+        }
+
+        .sc h3 {
+            font: 700 46px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+            margin: 4px 0 0
+        }
+
+        .sc .sub {
+            font-size: 14px;
+            opacity: .92;
+            margin-top: 6px
+        }
+
+        .min {
+            display: inline-block;
+            margin-left: 8px;
+            font: 700 11px system-ui;
+            background: #fff;
+            color: #000;
+            border-radius: 99px;
+            padding: 2px 8px;
+            vertical-align: middle
+        }
+
+        .sc .bd {
+            padding: 6px 18px 4px
+        }
+
+        .ex {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px
+        }
+
+        .ex:last-child {
+            border: 0
+        }
+
+        .ex b {
+            white-space: nowrap;
+            text-align: right
+        }
+
+        .st {
+            display: grid;
+            grid-template-columns: 30px 1fr;
+            gap: 10px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line);
+            align-items: start
+        }
+
+        .st:last-child {
+            border: 0
+        }
+
+        .st i {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--c);
+            color: #fff;
+            font: 700 14px system-ui;
+            font-style: normal;
+            display: grid;
+            place-items: center
+        }
+
+        .st b {
+            font-size: 16px
+        }
+
+        .go {
+            display: block;
+            width: calc(100% - 28px);
+            margin: 10px 14px 14px;
+            padding: 15px;
+            border-radius: 14px;
+            border: 0;
+            background: var(--c);
+            color: #fff;
+            font: 700 17px system-ui;
+            cursor: pointer
+        }
+
+        .go.done {
+            background: transparent;
+            color: var(--ok);
+            border: 2px solid var(--ok)
+        }
+
+        .rest {
+            background: var(--card);
+            border: 1px dashed var(--line);
+            border-radius: 20px;
+            padding: 22px 18px;
+            margin: 12px 0;
+            text-align: center
+        }
+
+        .rest .f {
+            font-size: 34px;
+            font-weight: 700
+        }
+
+        .next {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            background: var(--bg);
+            text-align: left
+        }
+
+        .light {
+            display: flex;
+            gap: 8px;
+            margin: 8px 0
+        }
+
+        .light button {
+            flex: 1;
+            padding: 13px 4px;
+            border-radius: 12px;
+            border: 3px solid transparent;
+            color: #fff;
+            font: 600 14px system-ui;
+            cursor: pointer
+        }
+
+        .light .g {
+            background: #18A957
+        }
+
+        .light .y {
+            background: #C99700
+        }
+
+        .light .r {
+            background: var(--red)
+        }
+
+        .light button.sel {
+            border-color: var(--ink)
+        }
+
+        .msg {
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            margin-top: 6px
+        }
+
+        .prog {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 18px
+        }
+
+        .prog .bar {
+            flex: 1;
+            height: 10px;
+            border-radius: 5px;
+            background: var(--line);
+            overflow: hidden
+        }
+
+        .prog .bar i {
+            display: block;
+            height: 100%;
+            background: var(--ok)
+        }
+
+        .chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 4px 14px 4px;
+            margin: 0 -14px;
+            scrollbar-width: none
+        }
+
+        .chip {
+            flex: none;
+            min-width: 46px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            font: 600 15px system-ui;
+            cursor: pointer
+        }
+
+        .chip.sel {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink)
+        }
+
+        .chip.cur {
+            box-shadow: 0 0 0 2px var(--yel)
+        }
+
+        .wr {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 6px solid var(--c, var(--line));
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 8px 0;
+            color: var(--ink);
+            font: inherit;
+            cursor: pointer
+        }
+
+        .wr.hj {
+            box-shadow: 0 0 0 2px var(--yel)
+        }
+
+        .wr .d {
+            width: 46px;
+            flex: none
+        }
+
+        .wr .d b {
+            display: block;
+            font-size: 15px
+        }
+
+        .wr .d small {
+            color: var(--mut)
+        }
+
+        .wr .t {
+            flex: 1
+        }
+
+        .wr .t div {
+            font-weight: 600
+        }
+
+        .wr .t div.ok {
+            color: var(--ok);
+            text-decoration: line-through;
+            opacity: .8
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px
+        }
+
+        td,
+        th {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            color: var(--mut);
+            font-weight: 600;
+            font-size: 12px
+        }
+
+        tr.now td {
+            background: var(--yels)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            margin: 8px 0;
+            overflow: hidden
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 14px
+        }
+
+        .stat .f {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        .stat small {
+            color: var(--mut)
+        }
+
+        .wk {
+            display: grid;
+            grid-template-columns: 34px 1fr 1fr;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .wk:last-child {
+            border: 0
+        }
+
+        input {
+            width: 100%;
+            font: inherit;
+            color: var(--ink);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 9px 10px
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--red);
+            font: 600 14px system-ui;
+            cursor: pointer
+        }
+
+        nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--card);
+            border-top: 1px solid var(--line);
+            display: flex;
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+            z-index: 5
+        }
+
+        nav button {
+            flex: 1;
+            border: 0;
+            background: none;
+            color: var(--mut);
+            font: 600 12px system-ui;
+            padding: 6px 0;
+            cursor: pointer;
+            display: grid;
+            gap: 2px;
+            justify-items: center
+        }
+
+        nav button span {
+            font-size: 22px;
+            line-height: 1
+        }
+
+        nav button.sel {
+            color: var(--ink)
+        }
+
+        nav button.sel span {
+            background: var(--yel);
+            border-radius: 12px;
+            padding: 3px 14px
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--yel);
+            outline-offset: 2px
+        }
+
+        @media(prefers-reduced-motion:no-preference) {
+            .go {
+                transition: transform .1s
+            }
+
+            .go:active {
+                transform: scale(.98)
+            }
+        }
+    </style>
 </head>
+
 <body>
-<main id="app"></main>
-<nav id="nav"></nav>
-<script>
-const KEY="taf-plano-v1";
-const DIAS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
-const PLAN=[{am:"Pernas A"},{am:"Superior + abdômen",pm:"Corrida 1"},{am:"Cardio leve"},{am:"Pernas B"},{am:"Superior"},{pm:"Corrida 2"},{}];
-const MIN=[0,1,3,5];
-const tr=x=>Array.isArray(x)?`${x[0]} min trote / ${x[1]} min caminhada × ${x[2]}`:x;
-const R1=[[3,1,6],[3,1,6],[4,1,6],[5,1,5],[8,1,3],[10,1,3],"20 min contínuos, ritmo leve","20 min contínuos, ritmo leve"];
-const R2=[[3,1,6],[3,1,7],[4,1,6],"TESTE de 2,4 km: ritmo firme, sem se matar. Anote o tempo.","4 × 2 min fortes, com 2 min caminhando entre eles","5 × 2 min fortes, com 2 min caminhando entre eles","4 × 3 min fortes, com 2 min caminhando entre eles","TESTE FINAL de 2,4 km. Anote o tempo."];
-const PA=[["Ponte de glúteo","3 × 12","3 × 10 numa perna"],["Abdução de quadril com elástico","3 × 15","3 × 15, elástico mais forte"],["Panturrilha com joelho dobrado (sentado)","3 × 15","3 × 10, mais carga"],["Panturrilha com joelho reto","3 × 15","3 × 8–10 numa perna"],["Equilíbrio numa perna só","3 × 30–45 s","3 × 45 s, olhos fechados"],["Prancha","3 × 30 s","3 × 45 s"],["Saltinhos ou pular corda (só sem dor)","não fazer","3 × 20–30 s"]];
-const PB=[["Agachamento até a cadeira","3 × 10–12","3–4 × 6–8, mais carga"],["Step-up em degrau baixo","3 × 10 por perna","3 × 8 por perna, com halteres"],["Terra romeno com halteres","3 × 10","3–4 × 6–8, mais carga"],["Elevação da ponta do pé","3 × 15","3 × 15, com elástico"],["Prancha lateral","3 × 20 s por lado","3 × 30 s por lado"]];
-const SEM={g:"Dor de 0 a 3 e some até o dia seguinte: siga o plano normalmente.",y:"Dor acima de 3, ou ainda ruim hoje de manhã: não avance de semana. Repita a semana ou troque a corrida por bike ou caminhada.",r:"Dor forte e pontual na frente da canela, joelho inchado, travando ou falhando: pare e procure um médico."};
+    <main id="app"></main>
+    <nav id="nav"></nav>
+    <script>
+        const KEY = "taf-plano-v1";
+        const DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"], LET = ["S", "T", "Q", "Q", "S", "S", "D"];
+        const PLAN = [{ am: "Pernas A" }, { am: "Superior + abdômen", pm: "Corrida 1" }, { am: "Cardio leve" }, { am: "Pernas B" }, { am: "Superior" }, { pm: "Corrida 2" }, {}];
+        const MIN = [0, 1, 3, 5];
+        const TY = { "Pernas A": ["#D9640A", "🦵"], "Pernas B": ["#D9640A", "🦵"], "Superior + abdômen": ["#2F5FD0", "💪"], "Superior": ["#2F5FD0", "💪"], "Cardio leve": ["#0B7A87", "🚴"], "Corrida 1": ["#12894F", "🏃"], "Corrida 2": ["#12894F", "🏃"] };
+        const tr = x => Array.isArray(x) ? `${x[0]} min trote / ${x[1]} min caminhada × ${x[2]}` : x;
+        const R1 = [[3, 1, 6], [3, 1, 6], [4, 1, 6], [5, 1, 5], [8, 1, 3], [10, 1, 3], "20 min contínuos, ritmo leve", "20 min contínuos, ritmo leve"];
+        const R2 = [[3, 1, 6], [3, 1, 7], [4, 1, 6], "TESTE de 2,4 km: ritmo firme, sem se matar. Anote o tempo.", "4 × 2 min fortes, com 2 min caminhando entre eles", "5 × 2 min fortes, com 2 min caminhando entre eles", "4 × 3 min fortes, com 2 min caminhando entre eles", "TESTE FINAL de 2,4 km. Anote o tempo."];
+        const PA = [["Ponte de glúteo", "3 × 12", "3 × 10 numa perna"], ["Abdução de quadril com elástico", "3 × 15", "3 × 15, elástico mais forte"], ["Panturrilha com joelho dobrado (sentado)", "3 × 15", "3 × 10, mais carga"], ["Panturrilha com joelho reto", "3 × 15", "3 × 8–10 numa perna"], ["Equilíbrio numa perna só", "3 × 30–45 s", "3 × 45 s, olhos fechados"], ["Prancha", "3 × 30 s", "3 × 45 s"], ["Saltinhos ou pular corda (só sem dor)", "não fazer", "3 × 20–30 s"]];
+        const PB = [["Agachamento até a cadeira", "3 × 10–12", "3–4 × 6–8, mais carga"], ["Step-up em degrau baixo", "3 × 10 por perna", "3 × 8 por perna, com halteres"], ["Terra romeno com halteres", "3 × 10", "3–4 × 6–8, mais carga"], ["Elevação da ponta do pé", "3 × 15", "3 × 15, com elástico"], ["Prancha lateral", "3 × 20 s por lado", "3 × 30 s por lado"]];
+        const SEM = { g: "Dor de 0 a 3 e some até o dia seguinte: siga o plano normalmente.", y: "Dor acima de 3, ou ainda ruim hoje: não avance de semana. Repita a semana ou troque a corrida por bike ou caminhada.", r: "Dor forte e pontual na frente da canela, joelho inchado, travando ou falhando: pare e procure um médico." };
+        const $ = s => document.querySelector(s);
+        const monday = d => { d = new Date(d); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d };
+        const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const parse = s => new Date(s + "T00:00:00");
+        function init() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + (8 - d.getDay()) % 7); return { start: iso(d), done: {}, wk: {} } }
+        let S; try { S = JSON.parse(localStorage.getItem(KEY)) || init() } catch (e) { S = init() }
+        const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } };
+        const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d };
+        const todayIdx = () => (new Date().getDay() + 6) % 7;
+        const startD = () => monday(parse(S.start));
+        const dayDate = (w, i) => { const d = startD(); d.setDate(d.getDate() + (w - 1) * 7 + i); return d };
+        const fmt = d => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+        const nDays = () => Math.floor((today0() - startD()) / 864e5);
+        const curWeek = () => Math.min(8, Math.max(1, Math.floor(nDays() / 7) + 1));
+        function status() { const n = nDays(); if (n < 0) return `Começa em ${-n} ${-n == 1 ? "dia" : "dias"} (${fmt(startD())})`; if (n >= 56) return "Ciclo de 8 semanas concluído"; return "Em andamento" }
+        let V = { tab: "hoje", week: curWeek(), day: todayIdx(), sem: null };
+        const slots = (i) => ["am", "pm"].filter(s => PLAN[i][s]);
+        const weekTotal = 7, weekDone = w => Object.keys(S.done).filter(k => S.done[k] && k.startsWith(w + ".")).length;
+        const allDone = () => Object.keys(S.done).filter(k => S.done[k]).length;
+        const isToday = () => V.week == curWeek() && V.day == todayIdx() && nDays() >= 0 && nDays() < 56;
 
-const monday=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const parse=s=>new Date(s+"T00:00:00");
-function init(){const d=new Date();d.setHours(0,0,0,0);const add=(8-d.getDay())%7;d.setDate(d.getDate()+add);return{start:iso(d),done:{},wk:{}}}
-let S;try{S=JSON.parse(localStorage.getItem(KEY))||init()}catch(e){S=init()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
-const todayIdx=()=>(new Date().getDay()+6)%7;
-const startD=()=>monday(parse(S.start));
-const dayDate=(w,i)=>{const d=startD();d.setDate(d.getDate()+(w-1)*7+i);return d};
-const fmt=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
-function curWeek(){const n=Math.floor((today0()-startD())/864e5);return Math.min(8,Math.max(1,Math.floor(n/7)+1))}
-function status(){const n=Math.floor((today0()-startD())/864e5);if(n<0)return`Começa em ${-n} ${-n==1?"dia":"dias"} (${fmt(startD())})`;if(n>=56)return"Ciclo de 8 semanas concluído";return`Hoje: ${DIAS[todayIdx()]}`}
-let V={tab:"hoje",week:curWeek(),sem:null};
+        function steps(n, w) {
+            const t = n == "Corrida 1" ? R1[w - 1] : R2[w - 1];
+            return [["Aquecer", "5 min caminhando"], ["Correr", tr(t)], ["Desacelerar", "5 min caminhando"]].map((s, j) => `<div class="st"><i>${j + 1}</i><div><b>${s[0]}</b><div>${s[1]}</div></div></div>`).join("") +
+                `<p class="mut" style="margin:8px 0 6px">${/forte/.test(tr(t)) ? "Trechos fortes: esforço 7–8 em 10." : "Trote em ritmo de conversa: dá para falar frases curtas."}</p>`
+        }
+        function body(n, w) {
+            const ph = w < 4 ? 1 : 2, rows = a => a.map(e => `<div class="ex"><span>${e[0]}</span><b>${e[0].startsWith("Saltinhos") && w < 6 ? "não fazer" : e[ph]}</b></div>`).join("");
+            if (n == "Pernas A") return rows(PA); if (n == "Pernas B") return rows(PB);
+            if (n.startsWith("Corrida")) return steps(n, w);
+            if (n == "Cardio leve") return `<div class="ex"><span>Bike ou esteira em caminhada rápida</span><b>30–40 min</b></div><p class="mut">Ritmo leve: dá para conversar.</p>`;
+            return `<p style="padding:8px 0">${n == "Superior" ? "Seu treino de superior de sempre." : "Seu treino de superior de sempre, mais abdômen (prancha, abdominal)."}</p>`
+        }
+        function sub(n, w) { return n.startsWith("Corrida") ? (/TESTE/.test(tr(n == "Corrida 1" ? R1[w - 1] : R2[w - 1])) ? "Dia de teste" : "Semana " + w) : "Semana " + w + (w < 4 ? " · carga leve" : " · mais carga") }
+        function sess(w, i, slot) {
+            const n = PLAN[i][slot], k = `${w}.${i}.${slot}`, on = S.done[k], [c, ic] = TY[n];
+            return `<section class="sc" style="--c:${c}"><header><div class="when">${ic} ${slot == "am" ? "Manhã · academia" : "Tarde · corrida"}</div>
+ <h3>${n}${MIN.includes(i) ? '<span class="min">mínimo</span>' : ""}</h3><div class="sub">${sub(n, w)}</div></header>
+ <div class="bd">${body(n, w)}</div>
+ <button class="go ${on ? "done" : ""}" data-k="${k}" aria-pressed="${!!on}">${on ? "✓ Feito (toque para desfazer)" : "Marcar como feito"}</button></section>`
+        }
+        function nextTxt(w, i) {
+            for (let n = 1; n <= 7; n++) { let j = i + n, ww = w; if (j > 6) { j -= 7; ww++ } if (ww > 8) return ""; if (slots(j).length) { const s = slots(j).map(x => PLAN[j][x]).join(" + "); return `<div class="next">Próximo treino: <b>${DIAS[j]}</b>, ${s}</div>` } } return ""
+        }
 
-const total=7;
-const weekDone=w=>Object.keys(S.done).filter(k=>S.done[k]&&k.startsWith(w+".")).length;
-const allDone=()=>Object.keys(S.done).filter(k=>S.done[k]).length;
-
-function body(n,w){
- const ph=w<4?1:2,rows=a=>a.map(e=>{const v=e[0].startsWith("Saltinhos")&&w<6?"não fazer":e[ph];return`<div class="ex"><span>${e[0]}</span><span>${v}</span></div>`}).join("");
- if(n=="Pernas A")return rows(PA);if(n=="Pernas B")return rows(PB);
- if(n=="Corrida 1")return`<p><b>${tr(R1[w-1])}</b></p><p style="color:var(--mut)">Aqueça 5 min caminhando. Trote em ritmo de conversa. Termine com 5 min de caminhada.</p>`;
- if(n=="Corrida 2")return`<p><b>${tr(R2[w-1])}</b></p><p style="color:var(--mut)">Aqueça 5 min caminhando. Trechos fortes: esforço 7–8 em 10. Termine com 5 min de caminhada.</p>`;
- if(n=="Cardio leve")return`<p>Bike ou esteira em caminhada rápida, 30–40 min, em ritmo leve.</p>`;
- return`<p>Seu treino de sempre.</p>`}
-function sess(w,i,slot){
- const n=PLAN[i][slot];if(!n)return"";const k=`${w}.${i}.${slot}`,on=S.done[k];
- return`<div class="card"><div class="row"><button class="chk ${on?"on":""}" data-k="${k}" aria-label="Marcar ${n}" aria-pressed="${!!on}">✓</button>
- <div><b>${n}${MIN.includes(i)?'<span class="tag">mínimo</span>':""}</b><em>${slot=="am"?"Manhã · academia":"Tarde · corrida"}</em></div></div>
- <details><summary>Ver o que fazer</summary><div class="det">${body(n,w)}</div></details></div>`}
-const daySess=(w,i)=>sess(w,i,"am")+sess(w,i,"pm")||`<div class="card"><div class="row"><div><b>Descanso</b><em>Recuperar também é treinar.</em></div></div></div>`;
-
-function viewHoje(){
- const w=curWeek(),i=todayIdx(),d=weekDone(w);
- return`<div class="hero"><small>${status()}</small><div class="big num"><span>Semana</span> ${w}<span> de 8</span></div>
- <small>${d} de ${total} treinos feitos nesta semana</small>
- <div class="lanes">${Array.from({length:total},(_,j)=>`<i class="${j<d?"on":""}"></i>`).join("")}</div></div>
- <h2>Treinos de hoje</h2>${daySess(w,i)}
+        function viewHoje() {
+            const w = V.week, i = V.day, d = weekDone(w), t = isToday();
+            const strip = DIAS.map((n, j) => `<button class="dp ${j == i ? "sel" : ""} ${j == todayIdx() && w == curWeek() ? "today" : ""}" data-day="${j}" style="--c:currentColor" aria-label="${n}">
+  <small>${LET[j]}</small><span class="n f">${dayDate(w, j).getDate()}</span><span class="dots">${slots(j).map(s => `<i class="${S.done[w + "." + j + "." + s] ? "on" : ""}" style="--c:${TY[PLAN[j][s]][0]}"></i>`).join("") || "<small>–</small>"}</span></button>`).join("");
+            const list = slots(i).map(s => sess(w, i, s)).join("") || `<div class="rest"><div class="f">😴 Descanso</div><p class="mut">Hoje não tem treino. Recuperar também é treinar.</p>${nextTxt(w, i)}</div>`;
+            return `<div class="top"><b class="f" style="font-size:20px">Semana ${w} de 8</b><span>${status()}</span></div>
+ <div class="strip" style="margin-bottom:6px">${strip}</div>
+ <div class="head"><h1>${t ? "Hoje" : DIAS[i]}</h1><p>${DIAS[i]}${t ? "" : ""}, ${fmt(dayDate(w, i))}${t ? "" : ""}</p>${t ? "" : `<button class="back" data-today>Voltar para hoje</button>`}</div>
+ ${list}
+ <div class="prog"><b class="f" style="font-size:22px">${d}/${weekTotal}</b><div class="bar" role="progressbar" aria-valuenow="${d}" aria-valuemax="${weekTotal}"><i style="width:${d / weekTotal * 100}%"></i></div><span class="mut">treinos da semana</span></div>
  <h2>Como está a canela e o joelho?</h2>
- <div class="light"><button class="g ${V.sem=="g"?"sel":""}" data-sem="g">Bem</button><button class="y ${V.sem=="y"?"sel":""}" data-sem="y">Incomoda</button><button class="r ${V.sem=="r"?"sel":""}" data-sem="r">Dor forte</button></div>
- ${V.sem?`<div class="msg">${SEM[V.sem]}</div>`:""}`}
+ <div class="light"><button class="g ${V.sem == "g" ? "sel" : ""}" data-sem="g">Bem</button><button class="y ${V.sem == "y" ? "sel" : ""}" data-sem="y">Incomoda</button><button class="r ${V.sem == "r" ? "sel" : ""}" data-sem="r">Dor forte</button></div>
+ ${V.sem ? `<div class="msg">${SEM[V.sem]}</div>` : ""}`
+        }
 
-function viewSemana(){
- const w=V.week,cur=curWeek();
- return`<h2 style="margin-top:calc(18px + env(safe-area-inset-top,0px))">Semana ${w}</h2>
- <div class="chips">${[1,2,3,4,5,6,7,8].map(n=>`<button class="chip ${n==w?"sel":""} ${n==cur?"cur":""}" data-wk="${n}">${n}</button>`).join("")}</div>
- <p style="color:var(--mut)">${weekDone(w)} de ${total} treinos feitos · ${fmt(dayDate(w,0))} a ${fmt(dayDate(w,6))}</p>
- ${DIAS.map((n,i)=>`<div class="dayh"><b>${n}</b><span>${fmt(dayDate(w,i))}</span></div>${daySess(w,i)}`).join("")}`}
+        function viewSemana() {
+            const w = V.week, cur = curWeek();
+            return `<h2 style="margin-top:6px">Semana ${w}</h2>
+ <div class="chips">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button class="chip ${n == w ? "sel" : ""} ${n == cur ? "cur" : ""}" data-wk="${n}">${n}</button>`).join("")}</div>
+ <p class="mut">${weekDone(w)} de ${weekTotal} treinos feitos · ${fmt(dayDate(w, 0))} a ${fmt(dayDate(w, 6))}. Toque num dia para abrir.</p>
+ ${DIAS.map((n, i) => {
+                const sl = slots(i), c = sl.length ? TY[PLAN[i][sl[0]]][0] : "var(--line)";
+                return `<button class="wr ${w == cur && i == todayIdx() ? "hj" : ""}" style="--c:${c}" data-open="${i}"><div class="d"><b>${n.slice(0, 3)}</b><small>${fmt(dayDate(w, i))}</small></div>
+  <div class="t">${sl.map(s => `<div class="${S.done[w + "." + i + "." + s] ? "ok" : ""}">${s == "am" ? "Manhã" : "Tarde"}: ${PLAN[i][s]}</div>`).join("") || '<div class="mut" style="font-weight:400">Descanso</div>'}</div></button>`
+            }).join("")}`
+        }
 
-function viewTreinos(){
- const w=curWeek();
- return`<h2 style="margin-top:calc(18px + env(safe-area-inset-top,0px))">Corrida</h2>
+        function viewTreinos() {
+            const w = curWeek();
+            return `<h2 style="margin-top:6px">Corrida</h2>
  <div class="card"><table><tr><th>Sem</th><th>Terça</th><th>Sábado</th></tr>
- ${R1.map((a,j)=>`<tr class="${j+1==w?"now":""}"><td><b>${j+1}</b></td><td>${tr(a)}</td><td>${tr(R2[j])}</td></tr>`).join("")}</table></div>
- <p style="color:var(--mut)">Linha amarela = semana atual. Não avance de semana se a dor passar de 3 em 10.</p>
- <h2>Pernas A · segunda</h2><div class="card"><div class="det" style="padding-top:6px">${body("Pernas A",w)}</div></div>
- <h2>Pernas B · quinta</h2><div class="card"><div class="det" style="padding-top:6px">${body("Pernas B",w)}</div></div>
- <p style="color:var(--mut)">Semanas 1–3: carga leve, foco na técnica. Semanas 4–8: suba o peso até 6–8 repetições, sobrando 1–2. Só aumente quando todas as séries saírem bem feitas.</p>
- <h2>Emagrecer</h2><div class="card"><div class="det" style="padding-top:8px">
+ ${R1.map((a, j) => `<tr class="${j + 1 == w ? "now" : ""}"><td><b>${j + 1}</b></td><td>${tr(a)}</td><td>${tr(R2[j])}</td></tr>`).join("")}</table></div>
+ <p class="mut">Linha amarela = semana atual. Não avance de semana se a dor passar de 3 em 10.</p>
+ <h2>Pernas A · segunda</h2><div class="card"><div style="padding:2px 14px">${body("Pernas A", w)}</div></div>
+ <h2>Pernas B · quinta</h2><div class="card"><div style="padding:2px 14px">${body("Pernas B", w)}</div></div>
+ <p class="mut">Semanas 1–3: carga leve, foco na técnica. Semanas 4–8: suba o peso até 6–8 repetições, sobrando 1–2. Só aumente quando todas as séries saírem bem feitas.</p>
+ <h2>Emagrecer</h2><div class="card"><div style="padding:8px 14px">
  <p><b>Meta:</b> cerca de 0,5 kg por semana.</p><p><b>Comida:</b> corte refrigerante e suco de caixinha, reduza ultraprocessados e porções. Não passe fome.</p>
  <p><b>Proteína:</b> em toda refeição, uns 100–130 g por dia.</p><p><b>Sono:</b> 7 a 9 horas.</p></div></div>`}
 
-function viewProg(){
- const pts=[1,2,3,4,5,6,7,8].map(n=>[n,parseFloat((S.wk[n]||{}).peso)]).filter(p=>p[1]>0);
- let chart=`<p style="color:var(--mut)">Anote o peso de cada semana para ver o gráfico.</p>`;
- if(pts.length>1){const ys=pts.map(p=>p[1]),mn=Math.min(...ys)-1,mx=Math.max(...ys)+1;
-  const X=n=>20+(n-1)*(260/7),Y=v=>10+(mx-v)/(mx-mn)*80;
-  chart=`<svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Gráfico de peso"><polyline fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>
-  ${pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--acc)"/><text x="${X(p[0])}" y="${Y(p[1])-9}" font-size="10" text-anchor="middle" fill="var(--ink)">${p[1]}</text>`).join("")}</svg>`}
- const first=pts[0],last=pts[pts.length-1],diff=pts.length>1?(last[1]-first[1]).toFixed(1).replace(".",","):"–";
- return`<h2 style="margin-top:calc(18px + env(safe-area-inset-top,0px))">Progresso</h2>
- <div class="stats"><div class="stat"><div class="num">${allDone()}</div><small>de ${total*8} treinos feitos</small></div>
- <div class="stat"><div class="num">${diff}${pts.length>1?" kg":""}</div><small>variação do peso</small></div></div>
+        function viewProg() {
+            const pts = [1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, parseFloat((S.wk[n] || {}).peso)]).filter(p => p[1] > 0);
+            let chart = `<p class="mut">Anote o peso de cada semana para ver o gráfico.</p>`;
+            if (pts.length > 1) {
+                const ys = pts.map(p => p[1]), mn = Math.min(...ys) - 1, mx = Math.max(...ys) + 1, X = n => 20 + (n - 1) * (260 / 7), Y = v => 12 + (mx - v) / (mx - mn) * 78;
+                chart = `<svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Gráfico de peso"><polyline fill="none" stroke="var(--ok)" stroke-width="3" stroke-linejoin="round" points="${pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ")}"/>
+  ${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--ok)"/><text x="${X(p[0])}" y="${Y(p[1]) - 9}" font-size="10" text-anchor="middle" fill="currentColor">${p[1]}</text>`).join("")}</svg>`
+            }
+            const diff = pts.length > 1 ? (pts[pts.length - 1][1] - pts[0][1]).toFixed(1).replace(".", ",") : "–";
+            return `<h2 style="margin-top:6px">Progresso</h2>
+ <div class="stats"><div class="stat"><div class="f">${allDone()}</div><small>de ${weekTotal * 8} treinos feitos</small></div>
+ <div class="stat"><div class="f">${diff}${pts.length > 1 ? " kg" : ""}</div><small>variação do peso</small></div></div>
  <h2>Peso e dor por semana</h2><div class="card"><div class="wk"><b></b><small>Peso (kg)</small><small>Dor (0–10)</small></div>
- ${[1,2,3,4,5,6,7,8].map(n=>{const x=S.wk[n]||{};return`<div class="wk"><b class="num" style="font-size:20px">${n}</b>
- <input inputmode="decimal" placeholder="kg" value="${x.peso||""}" data-f="peso" data-w="${n}" aria-label="Peso semana ${n}">
- <input inputmode="numeric" placeholder="0–10" value="${x.dor||""}" data-f="dor" data-w="${n}" aria-label="Dor semana ${n}"></div>`}).join("")}</div>
+ ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => {
+                const x = S.wk[n] || {}; return `<div class="wk"><b class="f" style="font-size:20px">${n}</b>
+ <input inputmode="decimal" placeholder="kg" value="${x.peso || ""}" data-f="peso" data-w="${n}" aria-label="Peso semana ${n}">
+ <input inputmode="numeric" placeholder="0–10" value="${x.dor || ""}" data-f="dor" data-w="${n}" aria-label="Dor semana ${n}"></div>`
+            }).join("")}</div>
  <div class="card" style="padding:10px 14px">${chart}</div>
  <h2>Testes de 2,4 km</h2><div class="card">
- ${[4,8].map(n=>`<div class="wk" style="grid-template-columns:90px 1fr"><b>Semana ${n}</b><input placeholder="tempo (ex.: 13:40)" value="${(S.wk[n]||{}).tempo||""}" data-f="tempo" data-w="${n}" aria-label="Tempo do teste semana ${n}"></div>`).join("")}</div>
- <p style="color:var(--mut)">Meta: 12:00 (5:00 por km).</p>
+ ${[4, 8].map(n => `<div class="wk" style="grid-template-columns:90px 1fr"><b>Semana ${n}</b><input placeholder="tempo (ex.: 13:40)" value="${(S.wk[n] || {}).tempo || ""}" data-f="tempo" data-w="${n}" aria-label="Tempo do teste semana ${n}"></div>`).join("")}</div>
+ <p class="mut">Meta: 12:00 (5:00 por km).</p>
  <h2>Configurações</h2><div class="card"><div class="wk" style="grid-template-columns:110px 1fr"><b>Início do plano</b><input type="date" value="${S.start}" data-start aria-label="Data de início"></div></div>
- <p style="color:var(--mut)">O plano começa sempre numa segunda-feira. Seus dados ficam salvos só neste aparelho.</p>
+ <p class="mut">O plano começa sempre numa segunda-feira. Seus dados ficam salvos só neste aparelho.</p>
  <button class="btn" data-reset>Apagar todos os dados</button>`}
 
-function render(){
- const v={hoje:viewHoje,semana:viewSemana,treinos:viewTreinos,prog:viewProg}[V.tab];
- const y=window.scrollY;$("#app").innerHTML=v();window.scrollTo(0,y);
- $("#nav").innerHTML=[["hoje","🏃","Hoje"],["semana","📅","Semana"],["treinos","🏋️","Treinos"],["prog","📈","Progresso"]].map(t=>`<button class="${V.tab==t[0]?"sel":""}" data-tab="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}
-function $(s){return document.querySelector(s)}
+        function render() {
+            const v = { hoje: viewHoje, semana: viewSemana, treinos: viewTreinos, prog: viewProg }[V.tab], y = window.scrollY;
+            $("#app").innerHTML = v(); window.scrollTo(0, y);
+            $("#nav").innerHTML = [["hoje", "🏃", "Hoje"], ["semana", "📅", "Semana"], ["treinos", "📋", "Plano"], ["prog", "📈", "Progresso"]].map(t => `<button class="${V.tab == t[0] ? "sel" : ""}" data-tab="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")
+        }
 
-document.addEventListener("click",e=>{
- const t=e.target.closest("[data-k],[data-tab],[data-wk],[data-sem],[data-reset]");if(!t)return;
- if(t.dataset.k){S.done[t.dataset.k]=!S.done[t.dataset.k];save()}
- else if(t.dataset.tab){V.tab=t.dataset.tab;V.week=curWeek();window.scrollTo(0,0)}
- else if(t.dataset.wk)V.week=+t.dataset.wk;
- else if(t.dataset.sem)V.sem=V.sem==t.dataset.sem?null:t.dataset.sem;
- else if("reset" in t.dataset){if(confirm("Apagar todos os treinos, pesos e testes salvos?")){S=init();save()}}
- const open=[...document.querySelectorAll("details")].map(d=>d.open);render();
- document.querySelectorAll("details").forEach((d,j)=>d.open=!!open[j]);
-});
-document.addEventListener("change",e=>{
- const t=e.target;
- if(t.dataset.f){const w=t.dataset.w;S.wk[w]=S.wk[w]||{};S.wk[w][t.dataset.f]=t.value.replace(",",".");save();if(t.dataset.f=="peso")render()}
- else if("start" in t.dataset&&t.value){S.start=iso(monday(parse(t.value)));save();V.week=curWeek();render()}
-});
-render();
-</script>
+        document.addEventListener("click", e => {
+            const t = e.target.closest("[data-k],[data-tab],[data-wk],[data-sem],[data-reset],[data-day],[data-open],[data-today]"); if (!t) return;
+            const D = t.dataset;
+            if (D.k) { S.done[D.k] = !S.done[D.k]; save() }
+            else if (D.tab) { V = { ...V, tab: D.tab, week: curWeek(), day: todayIdx() }; window.scrollTo(0, 0) }
+            else if (D.wk) V.week = +D.wk;
+            else if (D.day) V.day = +D.day;
+            else if (D.open !== undefined) { V.tab = "hoje"; V.day = +D.open; window.scrollTo(0, 0) }
+            else if (D.today !== undefined) { V.week = curWeek(); V.day = todayIdx() }
+            else if (D.sem) V.sem = V.sem == D.sem ? null : D.sem;
+            else if (D.reset !== undefined) { if (confirm("Apagar todos os treinos, pesos e testes salvos?")) { S = init(); save() } }
+            render();
+        });
+        document.addEventListener("change", e => {
+            const t = e.target;
+            if (t.dataset.f) { const w = t.dataset.w; S.wk[w] = S.wk[w] || {}; S.wk[w][t.dataset.f] = t.value.replace(",", "."); save(); if (t.dataset.f == "peso") render() }
+            else if (t.dataset.start !== undefined && t.value) { S.start = iso(monday(parse(t.value))); save(); V.week = curWeek(); render() }
+        });
+        render();
+    </script>
 </body>
+
 </html>
