@@ -622,6 +622,148 @@
                 transform: scale(.98)
             }
         }
+
+        .bd2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--line);
+            color: var(--mut)
+        }
+
+        .bd2:last-child {
+            border: 0
+        }
+
+        .bd2 i {
+            font-style: normal;
+            width: 26px;
+            height: 26px;
+            flex: none;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--line);
+            font-size: 13px
+        }
+
+        .bd2.on {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .bd2.on i {
+            background: var(--ok);
+            color: #fff
+        }
+
+        .xe {
+            width: 100%;
+            background: none;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            align-items: center
+        }
+
+        .ex.xe .nm {
+            flex: 1
+        }
+
+        .bx {
+            width: 28px;
+            height: 28px;
+            flex: none;
+            border-radius: 8px;
+            border: 2px solid var(--line);
+            display: grid;
+            place-items: center;
+            color: transparent;
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .on>.bx {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff
+        }
+
+        .xe.on .nm {
+            text-decoration: line-through;
+            opacity: .6
+        }
+
+        .mh {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            background: none;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            padding: 13px 14px;
+            cursor: pointer
+        }
+
+        .dpd {
+            text-align: center;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 5px 0
+        }
+
+        .dpd small {
+            display: block;
+            color: var(--mut);
+            font-size: 11px
+        }
+
+        .dpd.hj {
+            background: var(--yels)
+        }
+
+        nav button {
+            font-size: 11px !important
+        }
+
+        .it {
+            padding: 5px 0 5px 18px;
+            position: relative
+        }
+
+        .it::before {
+            content: "•";
+            position: absolute;
+            left: 4px;
+            color: var(--ok);
+            font-weight: 700
+        }
+
+        .swap {
+            display: block;
+            width: calc(100% - 28px);
+            margin: 6px 14px 14px;
+            padding: 11px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            font: 600 14px system-ui;
+            cursor: pointer
+        }
+
+        .dt summary {
+            padding: 14px;
+            font-weight: 600;
+            cursor: pointer
+        }
     </style>
 </head>
 
@@ -631,21 +773,41 @@
     <script>
         const KEY = "taf-plano-v1";
         const DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"], LET = ["S", "T", "Q", "Q", "S", "S", "D"];
-        const PLAN = [{ am: "Pernas A" }, { am: "Superior + abdômen", pm: "Corrida 1" }, { am: "Cardio leve" }, { am: "Pernas B" }, { am: "Superior" }, { pm: "Corrida 2" }, {}];
-        const MIN = [0, 1, 3, 5];
-        const TY = { "Pernas A": ["#D9640A", "🦵"], "Pernas B": ["#D9640A", "🦵"], "Superior + abdômen": ["#2F5FD0", "💪"], "Superior": ["#2F5FD0", "💪"], "Cardio leve": ["#0B7A87", "🚴"], "Corrida 1": ["#12894F", "🏃"], "Corrida 2": ["#12894F", "🏃"] };
+        const PLAN = [{ am: "Pernas A", casa: "Barra A" }, { am: "Superior A", pm: "Corrida 1" }, { am: "Cardio + braços", casa: "Barra B" }, { am: "Pernas B" }, { am: "Superior B", casa: "Barra C" }, { pm: "Corrida 2" }, {}];
+        const MINS = ["0.am", "0.casa", "1.pm", "3.am", "5.pm"]; const LAB = { am: "Manhã · academia", pm: "Tarde · corrida na rua", casa: "Em casa · barra" }, LS = { am: "Manhã", pm: "Tarde", casa: "Casa" };
+        const TY = { "Pernas A": ["#D9640A", "🦵"], "Pernas B": ["#D9640A", "🦵"], "Superior A": ["#2F5FD0", "💪"], "Superior B": ["#2F5FD0", "💪"], "Cardio + braços": ["#0B7A87", "🚴"], "Barra A": ["#7A3FC4", "🏠"], "Barra B": ["#7A3FC4", "🏠"], "Barra C": ["#7A3FC4", "🏠"], "Corrida 1": ["#12894F", "🏃"], "Corrida 2": ["#12894F", "🏃"] };
         const tr = x => Array.isArray(x) ? `${x[0]} min trote / ${x[1]} min caminhada × ${x[2]}` : x;
         const R1 = [[3, 1, 6], [3, 1, 6], [4, 1, 6], [5, 1, 5], [8, 1, 3], [10, 1, 3], "20 min contínuos, ritmo leve", "20 min contínuos, ritmo leve"];
         const R2 = [[3, 1, 6], [3, 1, 7], [4, 1, 6], "TESTE de 2,4 km: ritmo firme, sem se matar. Anote o tempo.", "4 × 2 min fortes, com 2 min caminhando entre eles", "5 × 2 min fortes, com 2 min caminhando entre eles", "4 × 3 min fortes, com 2 min caminhando entre eles", "TESTE FINAL de 2,4 km. Anote o tempo."];
         const PA = [["Ponte de glúteo", "3 × 12", "3 × 10 numa perna"], ["Abdução de quadril com elástico", "3 × 15", "3 × 15, elástico mais forte"], ["Panturrilha com joelho dobrado (sentado)", "3 × 15", "3 × 10, mais carga"], ["Panturrilha com joelho reto", "3 × 15", "3 × 8–10 numa perna"], ["Equilíbrio numa perna só", "3 × 30–45 s", "3 × 45 s, olhos fechados"], ["Prancha", "3 × 30 s", "3 × 45 s"], ["Saltinhos ou pular corda (só sem dor)", "não fazer", "3 × 20–30 s"]];
         const PB = [["Agachamento até a cadeira", "3 × 10–12", "3–4 × 6–8, mais carga"], ["Step-up em degrau baixo", "3 × 10 por perna", "3 × 8 por perna, com halteres"], ["Terra romeno com halteres", "3 × 10", "3–4 × 6–8, mais carga"], ["Elevação da ponta do pé", "3 × 15", "3 × 15, com elástico"], ["Prancha lateral", "3 × 20 s por lado", "3 × 30 s por lado"]];
         const SEM = { g: "Dor de 0 a 3 e some até o dia seguinte: siga o plano normalmente.", y: "Dor acima de 3, ou ainda ruim hoje: não avance de semana. Repita a semana ou troque a corrida por bike ou caminhada.", r: "Dor forte e pontual na frente da canela, joelho inchado, travando ou falhando: pare e procure um médico." };
+
+        const BAR = [
+            [["Dead hang (pendurado na barra)", "3 × 20–30 s"], ["Negativa: suba pulando, desça em 3 s", "4 × 2–3"], ["Hollow rock", "3 × 10"]],
+            [["Dead hang", "3 × 30 s"], ["Negativa: desça em 5 s", "4 × 2–3"], ["Barra com impulso das pernas", "3 × 5"], ["Hollow rock", "3 × 10"]],
+            [["Tente 1 barra completa (esforço total)", "1 tentativa"], ["Negativa: desça em 5–7 s", "4 × 3"], ["Barra parcial (da metade para cima)", "3 × 4–5"], ["Hollow rock", "3 × 12"]],
+            [["Tente barras completas (máximo)", "1 tentativa"], ["Já faz 1? Séries de 1–2 barras, parando antes da falha", "5–6 séries"], ["Ainda não? Negativa em 7 s", "4 × 3"], ["Barra parcial", "3 × 5"]]];
+        const SUPA = [["Puxada alta", "3 × 8–12"], ["Remo sentado ou com haltere", "3 × 10"], ["Crucifixo inverso ou face pull", "2 × 12"], ["Prancha", "3 × 30–45 s"]];
+        const SUPB = [["Supino com halteres", "3 × 8–12"], ["Desenvolvimento de ombros", "3 × 10"], ["Elevação lateral", "2 × 12"], ["Tríceps na polia", "2 × 10–12"], ["Prancha lateral", "3 × 20–30 s"]];
+        const H = t => `<p class="mut" style="margin:12px 0 0;font-weight:600">${t}</p>`;
+        const PUSH = [
+            [["Flexão com as mãos na barra do Smith (altura da cintura)", "3 × 8–10"], ["Prancha", "3 × 30 s"]],
+            [["Flexão com as mãos num banco (altura do joelho)", "3 × 8–10"], ["Prancha", "3 × 40 s"]],
+            [["Flexão com as mãos num degrau (20–30 cm)", "3 × 8–10"], ["Negativa no chão: desça em 5 s, volte de joelhos", "3 × 3–5"]],
+            [["Tente flexões no chão (máximo)", "1 tentativa"], ["Negativa no chão em 5 s", "3 × 5"], ["Flexão no degrau", "2 × máx. menos 2"]]];
+        const NOTE = '<p class="mut" style="margin:8px 0 6px">Pare 1–2 repetições antes de falhar e descanse 1–2 min entre séries. Subiu fácil? Aumente a dificuldade ou a carga em 2–10%.</p>';
+        const ph4 = w => w <= 2 ? 0 : w <= 4 ? 1 : w <= 6 ? 2 : 3;
+        let EK = null, EC = 0; const CNT = {};
+        function xr(a, b, plain) { if (!EK || plain) return `<div class="ex"><span>${a}</span><b>${b}</b></div>`; const id = EK + ".e" + (EC++), on = S.done[id]; return `<button class="ex xe ${on ? "on" : ""}" data-e="${id}" data-s="${EK}" aria-pressed="${!!on}"><span class="bx">✓</span><span class="nm">${a}</span><b>${b}</b></button>` }
+        const R = a => a.map(e => xr(e[0], e[1])).join("");
         const $ = s => document.querySelector(s);
         const monday = d => { d = new Date(d); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d };
         const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         const parse = s => new Date(s + "T00:00:00");
         function init() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + (8 - d.getDay()) % 7); return { start: iso(d), done: {}, wk: {} } }
         let S; try { S = JSON.parse(localStorage.getItem(KEY)) || init() } catch (e) { S = init() }
+        S.meta = S.meta || { barra: 3, flex: 10 };
         const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } };
         const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d };
         const todayIdx = () => (new Date().getDay() + 6) % 7;
@@ -656,45 +818,53 @@
         const curWeek = () => Math.min(8, Math.max(1, Math.floor(nDays() / 7) + 1));
         function status() { const n = nDays(); if (n < 0) return `Começa em ${-n} ${-n == 1 ? "dia" : "dias"} (${fmt(startD())})`; if (n >= 56) return "Ciclo de 8 semanas concluído"; return "Em andamento" }
         let V = { tab: "hoje", week: curWeek(), day: todayIdx(), sem: null };
-        const slots = (i) => ["am", "pm"].filter(s => PLAN[i][s]);
-        const weekTotal = 7, weekDone = w => Object.keys(S.done).filter(k => S.done[k] && k.startsWith(w + ".")).length;
-        const allDone = () => Object.keys(S.done).filter(k => S.done[k]).length;
+        const slots = (i) => ["am", "pm", "casa"].filter(s => PLAN[i][s]);
+        const weekTotal = 10, weekDone = w => Object.keys(S.done).filter(k => S.done[k] && k.startsWith(w + ".") && !/\.e\d+$/.test(k)).length;
+        const allDone = () => Object.keys(S.done).filter(k => S.done[k] && !/\.e\d+$/.test(k)).length;
         const isToday = () => V.week == curWeek() && V.day == todayIdx() && nDays() >= 0 && nDays() < 56;
 
         function steps(n, w) {
             const t = n == "Corrida 1" ? R1[w - 1] : R2[w - 1];
-            return [["Aquecer", "5 min caminhando"], ["Correr", tr(t)], ["Desacelerar", "5 min caminhando"]].map((s, j) => `<div class="st"><i>${j + 1}</i><div><b>${s[0]}</b><div>${s[1]}</div></div></div>`).join("") +
-                `<p class="mut" style="margin:8px 0 6px">${/forte/.test(tr(t)) ? "Trechos fortes: esforço 7–8 em 10." : "Trote em ritmo de conversa: dá para falar frases curtas."}</p>`
+            return xr("Aquecer", "5 min caminhando") + xr("Correr", tr(t)) + xr("Desacelerar", "5 min caminhando") + `<p class="mut" style="margin:8px 0 6px">${/forte/.test(tr(t)) ? "Trechos fortes: esforço 7–8 em 10." : "Trote em ritmo de conversa: dá para falar frases curtas."}</p>`
         }
         function body(n, w) {
-            const ph = w < 4 ? 1 : 2, rows = a => a.map(e => `<div class="ex"><span>${e[0]}</span><b>${e[0].startsWith("Saltinhos") && w < 6 ? "não fazer" : e[ph]}</b></div>`).join("");
+            const ph = w < 4 ? 1 : 2, rows = a => a.map(e => { const nf = e[0].startsWith("Saltinhos") && w < 6; return xr(e[0], nf ? "não fazer" : e[ph], nf) }).join(""), p = ph4(w);
             if (n == "Pernas A") return rows(PA); if (n == "Pernas B") return rows(PB);
             if (n.startsWith("Corrida")) return steps(n, w);
-            if (n == "Cardio leve") return `<div class="ex"><span>Bike ou esteira em caminhada rápida</span><b>30–40 min</b></div><p class="mut">Ritmo leve: dá para conversar.</p>`;
-            return `<p style="padding:8px 0">${n == "Superior" ? "Seu treino de superior de sempre." : "Seu treino de superior de sempre, mais abdômen (prancha, abdominal)."}</p>`
+            if (n == "Superior A") return R(SUPA) + NOTE;
+            if (n == "Superior B") return R(SUPB) + NOTE;
+            if (n == "Barra A") return H("Barra") + R(BAR[p]) + H("Flexão") + R(PUSH[p]) + NOTE;
+            if (n == "Barra B") return H("Barra, leve") + R([["Dead hang", "2 × 20–30 s"], ["Negativa, leve e longe da falha", "2 × 2"]]) + H("Flexão") + R(PUSH[p]) + NOTE;
+            if (n == "Barra C") return H("Teste da semana (aqueça 5 min antes)") + R([["Máximo de barras, técnica boa", "1 tentativa"], ["Máximo de flexões, técnica boa", "1 tentativa"]]) + '<p class="mut" style="margin:6px 0">Anote em Progresso → Registro semanal.</p>' + H("Barra, volume leve") + R([["Dead hang", "2 × 30 s"], ["Negativa no tempo da sua fase", "3 × 2"]]);
+            return R([["Bike ou esteira em caminhada rápida (ritmo leve)", "30–40 min"]]) + H("Braços (rápido, uns 15 min)") + R([["Rosca direta", "3 × 8–12"], ["Rosca martelo", "2 × 10–12"], ["Rosca de punho (antebraço)", "3 × 12–15"], ["Caminhada do fazendeiro com halteres", "3 × 30 s"]]) + NOTE
         }
-        function sub(n, w) { return n.startsWith("Corrida") ? (/TESTE/.test(tr(n == "Corrida 1" ? R1[w - 1] : R2[w - 1])) ? "Dia de teste" : "Semana " + w) : "Semana " + w + (w < 4 ? " · carga leve" : " · mais carga") }
+        function sub(n, w) { const p = ph4(w) + 1; if (n.startsWith("Corrida")) return /TESTE/.test(tr(n == "Corrida 1" ? R1[w - 1] : R2[w - 1])) ? "Dia de teste" : "Semana " + w; return ({ "Superior A": "Costas e braços", "Superior B": "Peito e ombros", "Cardio + braços": "Cardio leve e braços", "Barra A": `Barra e flexão · fase ${p} de 4`, "Barra B": `Dia leve · fase ${p} de 4`, "Barra C": `Dia de teste · fase ${p} de 4` })[n] || "Semana " + w + (w < 4 ? " · carga leve" : " · mais carga") }
         function sess(w, i, slot) {
-            const n = PLAN[i][slot], k = `${w}.${i}.${slot}`, on = S.done[k], [c, ic] = TY[n];
-            return `<section class="sc" style="--c:${c}"><header><div class="when">${ic} ${slot == "am" ? "Manhã · academia" : "Tarde · corrida"}</div>
- <h3>${n}${MIN.includes(i) ? '<span class="min">mínimo</span>' : ""}</h3><div class="sub">${sub(n, w)}</div></header>
- <div class="bd">${body(n, w)}</div>
+            const n = PLAN[i][slot], k = `${w}.${i}.${slot}`, on = S.done[k], [c, ic] = TY[n]; EK = k; EC = 0; const bd = body(n, w); CNT[k] = EC; EK = null;
+            return `<section class="sc" style="--c:${c}"><header><div class="when">${ic} ${LAB[slot]}</div>
+ <h3>${n}${MINS.includes(i + "." + slot) ? '<span class="min">mínimo</span>' : ""}</h3><div class="sub">${sub(n, w)}</div></header>
+ <div class="bd">${bd}</div>
  <button class="go ${on ? "done" : ""}" data-k="${k}" aria-pressed="${!!on}">${on ? "✓ Feito (toque para desfazer)" : "Marcar como feito"}</button></section>`
         }
         function nextTxt(w, i) {
             for (let n = 1; n <= 7; n++) { let j = i + n, ww = w; if (j > 6) { j -= 7; ww++ } if (ww > 8) return ""; if (slots(j).length) { const s = slots(j).map(x => PLAN[j][x]).join(" + "); return `<div class="next">Próximo treino: <b>${DIAS[j]}</b>, ${s}</div>` } } return ""
         }
 
+        function consist() { let p = 0, d = 0; for (let w = 1; w <= 8; w++)for (let i = 0; i < 7; i++) { if (dayDate(w, i) > today0()) continue; slots(i).forEach(s => { p++; if (S.done[w + "." + i + "." + s]) d++ }) } return [d, p] }
+        const PRAISE = ["Mandou bem! Um dia de cada vez.", "Constância é o que passa no TAF. 💪", "Mais um tijolo na parede. 🧱", "Seu futuro eu agradece. 🇧🇷", "Treino feito: o resto é consequência."];
         function viewHoje() {
-            const w = V.week, i = V.day, d = weekDone(w), t = isToday();
+            const w = V.week, i = V.day, d = weekDone(w), t = isToday(), [cd, cp] = consist();
+            const ok = slots(i).length && slots(i).every(s => S.done[w + "." + i + "." + s]);
             const strip = DIAS.map((n, j) => `<button class="dp ${j == i ? "sel" : ""} ${j == todayIdx() && w == curWeek() ? "today" : ""}" data-day="${j}" style="--c:currentColor" aria-label="${n}">
   <small>${LET[j]}</small><span class="n f">${dayDate(w, j).getDate()}</span><span class="dots">${slots(j).map(s => `<i class="${S.done[w + "." + j + "." + s] ? "on" : ""}" style="--c:${TY[PLAN[j][s]][0]}"></i>`).join("") || "<small>–</small>"}</span></button>`).join("");
             const list = slots(i).map(s => sess(w, i, s)).join("") || `<div class="rest"><div class="f">😴 Descanso</div><p class="mut">Hoje não tem treino. Recuperar também é treinar.</p>${nextTxt(w, i)}</div>`;
             return `<div class="top"><b class="f" style="font-size:20px">Semana ${w} de 8</b><span>${status()}</span></div>
  <div class="strip" style="margin-bottom:6px">${strip}</div>
- <div class="head"><h1>${t ? "Hoje" : DIAS[i]}</h1><p>${DIAS[i]}${t ? "" : ""}, ${fmt(dayDate(w, i))}${t ? "" : ""}</p>${t ? "" : `<button class="back" data-today>Voltar para hoje</button>`}</div>
+ <div class="head"><h1>${t ? "Hoje" : DIAS[i]}</h1><p>${DIAS[i]}, ${fmt(dayDate(w, i))}</p>${t ? "" : `<button class="back" data-today>Voltar para hoje</button>`}</div>
+ ${ok ? `<div class="msg" style="background:var(--yels);font-weight:600">🎉 Treino do dia concluído. ${PRAISE[(w + i) % PRAISE.length]}</div>` : ""}
  ${list}
  <div class="prog"><b class="f" style="font-size:22px">${d}/${weekTotal}</b><div class="bar" role="progressbar" aria-valuenow="${d}" aria-valuemax="${weekTotal}"><i style="width:${d / weekTotal * 100}%"></i></div><span class="mut">treinos da semana</span></div>
+ <p class="mut">Constância no plano: <b>${cp ? Math.round(cd / cp * 100) + "%" : "–"}</b>${cp ? ` (${cd} de ${cp} treinos até hoje)` : ""}</p>
  <h2>Como está a canela e o joelho?</h2>
  <div class="light"><button class="g ${V.sem == "g" ? "sel" : ""}" data-sem="g">Bem</button><button class="y ${V.sem == "y" ? "sel" : ""}" data-sem="y">Incomoda</button><button class="r ${V.sem == "r" ? "sel" : ""}" data-sem="r">Dor forte</button></div>
  ${V.sem ? `<div class="msg">${SEM[V.sem]}</div>` : ""}`
@@ -708,59 +878,139 @@
  ${DIAS.map((n, i) => {
                 const sl = slots(i), c = sl.length ? TY[PLAN[i][sl[0]]][0] : "var(--line)";
                 return `<button class="wr ${w == cur && i == todayIdx() ? "hj" : ""}" style="--c:${c}" data-open="${i}"><div class="d"><b>${n.slice(0, 3)}</b><small>${fmt(dayDate(w, i))}</small></div>
-  <div class="t">${sl.map(s => `<div class="${S.done[w + "." + i + "." + s] ? "ok" : ""}">${s == "am" ? "Manhã" : "Tarde"}: ${PLAN[i][s]}</div>`).join("") || '<div class="mut" style="font-weight:400">Descanso</div>'}</div></button>`
+  <div class="t">${sl.map(s => `<div class="${S.done[w + "." + i + "." + s] ? "ok" : ""}">${LS[s]}: ${PLAN[i][s]}</div>`).join("") || '<div class="mut" style="font-weight:400">Descanso</div>'}</div></button>`
             }).join("")}`
         }
 
         function viewTreinos() {
-            const w = curWeek();
-            return `<h2 style="margin-top:6px">Corrida</h2>
+            const w = curWeek(), p = ph4(w);
+            const GYM = [["Pernas A", "segunda"], ["Superior A", "terça"], ["Cardio + braços", "quarta"], ["Pernas B", "quinta"], ["Superior B", "sexta"]], HOME = [["Barra A", "segunda"], ["Barra B", "quarta"], ["Barra C", "sexta"]];
+            const blk = a => a.map(x => `<h3 style="margin:14px 2px 4px">${x[0]} · ${x[1]}</h3><div class="card"><div style="padding:2px 14px">${body(x[0], w)}</div></div>`).join("");
+            return `<h2 style="margin-top:6px">Visão da semana</h2>
+ <div class="card"><table><tr><th>Dia</th><th>🏋️ Academia</th><th>🏃 Rua</th><th>🏠 Casa</th></tr>
+ ${DIAS.map((n, i) => `<tr><td><b>${n.slice(0, 3)}</b></td><td>${PLAN[i].am || "–"}</td><td>${PLAN[i].pm || "–"}</td><td>${PLAN[i].casa || "–"}</td></tr>`).join("")}</table></div>
+ <h2>🏃 Na rua · corrida</h2>
  <div class="card"><table><tr><th>Sem</th><th>Terça</th><th>Sábado</th></tr>
  ${R1.map((a, j) => `<tr class="${j + 1 == w ? "now" : ""}"><td><b>${j + 1}</b></td><td>${tr(a)}</td><td>${tr(R2[j])}</td></tr>`).join("")}</table></div>
  <p class="mut">Linha amarela = semana atual. Não avance de semana se a dor passar de 3 em 10.</p>
- <h2>Pernas A · segunda</h2><div class="card"><div style="padding:2px 14px">${body("Pernas A", w)}</div></div>
- <h2>Pernas B · quinta</h2><div class="card"><div style="padding:2px 14px">${body("Pernas B", w)}</div></div>
- <p class="mut">Semanas 1–3: carga leve, foco na técnica. Semanas 4–8: suba o peso até 6–8 repetições, sobrando 1–2. Só aumente quando todas as séries saírem bem feitas.</p>
+ <h2>🏋️ Academia · força e emagrecimento</h2>
+ <p class="mut">Semanas 1–3: carga leve, foco na técnica. Semanas 4–8: suba o peso até 6–8 repetições, sobrando 1–2. Treino de força ajuda a manter músculo enquanto você perde gordura.</p>${blk(GYM)}
+ <h2>🏠 Em casa · barra e flexão · fase ${p + 1} de 4</h2>${blk(HOME)}
+ <div class="card"><div style="padding:8px 14px"><p><b>Como fazer:</b></p>
+ <p>• <b>Negativa:</b> suba pulando ou com apoio até o queixo passar da barra e desça devagar, contando os segundos.</p>
+ <p>• <b>Barra com impulso:</b> dobre os joelhos e use as pernas só para começar o movimento.</p>
+ <p>• <b>Barra parcial:</b> comece com os cotovelos dobrados e suba o restante.</p>
+ <p>• Prefira a barra de verdade. Elástico e máquina assistida ajudam menos a aprender o movimento.</p>
+ <p>• Pare antes da falha total. A barra é treinada várias vezes na semana, com volume pequeno.</p>
+ <p>• <b>Fez a 1ª barra?</b> Faça séries de 1–2 barras ao longo da semana, sem chegar à exaustão.</p>
+ <p>• <b>Flexão:</b> corpo reto, 2 s para subir e 2 s para descer. Quando as 3 séries saírem fáceis, abaixe o apoio das mãos.</p></div></div>
  <h2>Emagrecer</h2><div class="card"><div style="padding:8px 14px">
- <p><b>Meta:</b> cerca de 0,5 kg por semana.</p><p><b>Comida:</b> corte refrigerante e suco de caixinha, reduza ultraprocessados e porções. Não passe fome.</p>
- <p><b>Proteína:</b> em toda refeição, uns 100–130 g por dia.</p><p><b>Sono:</b> 7 a 9 horas.</p></div></div>`}
+ <p><b>Meta:</b> cerca de 0,5 kg por semana. Menos peso ajuda a correr e também a fazer barra.</p><p><b>Comida:</b> corte refrigerante e suco de caixinha, reduza ultraprocessados e porções. Não passe fome.</p>
+ <p><b>Proteína:</b> em toda refeição, uns 100–130 g por dia.</p><p><b>Sono:</b> 7 a 9 horas.</p></div></div>
+ <h2>Base científica</h2><div class="card"><div style="padding:8px 14px"><p class="mut">
+ Treino de força: o ACSM (2009) recomenda a iniciantes 2–3 dias por semana, cargas de 8–12 repetições máximas e aumento de 2–10% quando passar das repetições.<br><br>
+ Barra fixa: a progressão (negativas, impulso, parciais e prática frequente sem chegar à falha) vem do programa "Starting From Zero" da major Misty Posey, do Corpo de Fuzileiros Navais dos EUA, e de artigos de preparação militar.<br><br>
+ Atenção: esses programas militares vêm da experiência de treinadores, não de ensaios clínicos. Funcionam bem na prática, mas o ritmo varia de pessoa para pessoa.</p></div></div>`}
+
+
+        const MEAL = [
+            {
+                k: "c", ic: "🍳", t: "Café da manhã", h: "1 a 1,5 h antes da academia", o: [
+                    [["2 ovos mexidos", "2 fatias de pão integral", "1 banana"], "≈ 20 g de proteína"],
+                    [["1 pote de iogurte natural (170 g)", "3 colheres de sopa de aveia", "1 banana", "1 scoop de whey"], "≈ 30 g de proteína"],
+                    [["1 tapioca média", "2 ovos", "1 fruta"], "≈ 14 g de proteína"]]
+            },
+            {
+                k: "a", ic: "🍛", t: "Almoço", h: "até 1 a 2 h depois da academia", o: [
+                    [["½ prato de salada e legumes", "1 filé de frango ou peixe (tamanho da palma da mão)", "1 concha de feijão", "4 colheres de sopa de arroz"], "≈ 40 g de proteína"],
+                    [["½ prato de salada", "3 colheres de sopa de carne moída", "1 concha de feijão", "4 colheres de sopa de arroz"], "≈ 35 g de proteína"],
+                    [["Omelete de 3 ovos", "1 concha de feijão", "4 colheres de sopa de arroz", "Legumes à vontade"], "≈ 30 g de proteína"]]
+            },
+            {
+                k: "l", ic: "🥤", t: "Lanche da tarde", h: "14h às 16h (nos dias de corrida, 1 a 1,5 h antes de correr)", o: [
+                    [["1 scoop de whey", "1 banana ou outra fruta", "200 ml de leite ou água"], "≈ 25–30 g de proteína"],
+                    [["1 pote de iogurte natural", "1 fruta", "1 colher de sopa de aveia"], "≈ 8 g de proteína"],
+                    [["2 fatias de pão integral", "2 fatias de queijo minas", "1 fruta"], "≈ 15 g de proteína"]]
+            },
+            {
+                k: "j", ic: "🍲", t: "Jantar", h: "19h às 20h30", o: [
+                    [["½ prato de salada e legumes", "1 filé de frango ou peixe (tamanho da palma da mão)", "1 concha de feijão", "3 colheres de sopa de arroz (ou 1 batata-doce média)"], "≈ 35–40 g de proteína"],
+                    [["1 prato fundo de sopa de legumes", "1 filé de frango desfiado", "1 fatia de pão"], "≈ 30 g de proteína"],
+                    [["Omelete de 3 ovos com legumes", "Salada à vontade", "1 fruta"], "≈ 20 g de proteína"]]
+            }];
+        function optIdx(mi, f) { const k = MEAL[mi].k; return f.o && f.o[k] !== undefined ? f.o[k] : (new Date().getDay() + mi) % 3 }
+        function viewComida() {
+            const F = S.food || {}, f = F[iso(today0())] || {}, N = ["c", "a", "l", "j"], done = N.filter(x => f[x]).length, wt = f.w || 0;
+            const days = [...Array(7)].map((_, j) => { const d = today0(); d.setDate(d.getDate() - 6 + j); const x = F[iso(d)] || {}; return [LET[(d.getDay() + 6) % 7], N.filter(y => x[y]).length, j == 6] });
+            const dt = (t, b) => `<details class="card dt"><summary>${t}</summary><div style="padding:0 14px 10px">${b}</div></details>`;
+            return `<h2 style="margin-top:6px">Comida de hoje</h2>
+ <p class="mut">Cada refeição abaixo tem <b>uma</b> sugestão para comer, não uma lista para comer tudo. Não gostou? Toque em “Trocar opção”.</p>
+ ${MEAL.map((m, mi) => {
+                const oi = optIdx(mi, f), o = m.o[oi]; return `<section class="card"><button class="mh ${f[m.k] ? "on" : ""}" data-food="${m.k}" aria-pressed="${!!f[m.k]}"><span class="bx">✓</span><span><b style="font-size:18px">${m.ic} ${m.t}</b><br><small class="mut">${m.h}</small></span></button>
+ <div style="padding:0 14px 6px">${o[0].map(x => `<div class="it">${x}</div>`).join("")}<p class="mut" style="margin:6px 0 0"><b>${o[1]}</b></p></div>
+ <button class="swap" data-opt="${mi}">↻ Trocar opção (${oi + 1} de 3)</button></section>`
+            }).join("")}
+ <div class="card"><div class="mh" style="cursor:default"><span style="flex:1"><b>💧 Água</b><br><small class="mut">copos de 250 ml (meta: 8)</small></span><button class="chip" data-water="-1" aria-label="Menos um copo">−</button><b class="f" style="font-size:26px;min-width:28px;text-align:center">${wt}</b><button class="chip" data-water="1" aria-label="Mais um copo">+</button></div>
+ <button class="mh ${f.r ? "on" : ""}" data-food="r" aria-pressed="${!!f.r}" style="border-top:1px solid var(--line)"><span class="bx">✓</span><span>Sem refrigerante e sem doce hoje</span></button></div>
+ <div class="card" style="padding:10px 14px"><b>${done} de 4 refeições hoje</b><div class="strip" style="margin-top:8px">${days.map(d => `<div class="dpd ${d[2] ? "hj" : ""}"><small>${d[0]}</small><b>${d[1]}/4</b></div>`).join("")}</div></div>
+ <h2>Saiba mais</h2>
+ ${dt("😋 Quando a fome é demais", `<p>• Faça as 4 refeições e não pule o lanche. Muitas horas sem comer fazem você chegar com fome e exagerar.</p><p>• Proteína em toda refeição: é o que mais segura a fome.</p><p>• Coma a salada primeiro e devagar. A saciedade demora uns 20 minutos.</p><p>• Quer repetir? Repita legumes e proteína antes do arroz.</p><p>• Bateu fome à noite? 1 pote de iogurte, 1 copo de leite ou 1 fruta com 5 castanhas.</p>`)}
+ ${dt("🎯 Metas e ajuste semanal", `<p><b>Proteína:</b> 110 a 130 g por dia (25 a 40 g por refeição).</p><p><b>Peso:</b> perder cerca de 0,5 kg por semana. Pese-se 1 ou 2 vezes por semana, de manhã.</p><p><b>Ajuste:</b> se em 2 semanas você perdeu menos de 0,5 kg no total, tire 1 colher de sopa de arroz do almoço e do jantar. Se perdeu mais de 1 kg por semana, duas semanas seguidas, ponha a colher de volta ou inclua o lanche da noite.</p>`)}
+ ${dt("🥄 Medidas caseiras", `<p>• <b>Palma da mão</b> = 1 porção de carne ou peixe.</p><p>• <b>4 colheres de sopa</b> = 1 porção de arroz.</p><p>• <b>1 concha</b> = 1 porção de feijão.</p><p>• <b>Polegar</b> = 1 colher de sobremesa de azeite ou pasta de amendoim.</p>`)}
+ ${dt("📚 Base científica", `<p class="mut">Proteína: ACSM, Academia de Nutrição e Dietética e Dietitians of Canada (2016) indicam 1,2–2,0 g/kg por dia, em porções moderadas. A Sociedade Internacional de Nutrição Esportiva (2017) aponta 20–40 g por refeição.<br><br>Frequência de refeições: revisões de ensaios clínicos (Blazey, 2023; Schoenfeld, 2015) não mostram vantagem consistente de comer mais ou menos vezes para perder peso. Leidy (2011) indicou que a proteína, e não a frequência, melhora o controle do apetite.<br><br>Alimentos: Guia Alimentar para a População Brasileira (Ministério da Saúde, 2014).<br><br>As quantidades de proteína são estimativas. Se você tem diabetes, problema nos rins ou outra condição, procure um nutricionista (a UBS oferece).</p>`)}`
+        }
 
         function viewProg() {
-            const pts = [1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, parseFloat((S.wk[n] || {}).peso)]).filter(p => p[1] > 0);
-            let chart = `<p class="mut">Anote o peso de cada semana para ver o gráfico.</p>`;
+            const M = S.meta || { barra: 3, flex: 10 }, W = [0, 1, 2, 3, 4, 5, 6, 7, 8], g = (n, f) => parseFloat((S.wk[n] || {})[f]), best = f => Math.max(0, ...W.map(n => g(n, f) || 0));
+            const pts = W.map(n => [n, g(n, "peso")]).filter(x => x[1] > 0);
+            let chart = `<p class="mut">Anote o peso para ver o gráfico.</p>`;
             if (pts.length > 1) {
-                const ys = pts.map(p => p[1]), mn = Math.min(...ys) - 1, mx = Math.max(...ys) + 1, X = n => 20 + (n - 1) * (260 / 7), Y = v => 12 + (mx - v) / (mx - mn) * 78;
-                chart = `<svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Gráfico de peso"><polyline fill="none" stroke="var(--ok)" stroke-width="3" stroke-linejoin="round" points="${pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ")}"/>
-  ${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--ok)"/><text x="${X(p[0])}" y="${Y(p[1]) - 9}" font-size="10" text-anchor="middle" fill="currentColor">${p[1]}</text>`).join("")}</svg>`
+                const ys = pts.map(x => x[1]), mn = Math.min(...ys) - 1, mx = Math.max(...ys) + 1, X = n => 20 + n * (260 / 8), Y = v => 12 + (mx - v) / (mx - mn) * 78;
+                chart = `<svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Gráfico de peso"><polyline fill="none" stroke="var(--ok)" stroke-width="3" stroke-linejoin="round" points="${pts.map(x => X(x[0]) + "," + Y(x[1])).join(" ")}"/>
+  ${pts.map(x => `<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="4" fill="var(--ok)"/><text x="${X(x[0])}" y="${Y(x[1]) - 9}" font-size="10" text-anchor="middle" fill="currentColor">${x[1]}</text>`).join("")}</svg>`
             }
-            const diff = pts.length > 1 ? (pts[pts.length - 1][1] - pts[0][1]).toFixed(1).replace(".", ",") : "–";
+            const loss = pts.length > 1 ? pts[0][1] - Math.min(...pts.map(x => x[1])) : 0, diff = pts.length > 1 ? (pts[pts.length - 1][1] - pts[0][1]).toFixed(1).replace(".", ",") : "–";
+            const [cd, cp] = consist(), bb = best("barra"), bf = best("flex"), tt = [4, 8].map(n => (S.wk[n] || {}).tempo).filter(Boolean);
+            const bar = (l, v, m) => `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><b>${l}</b><span>${v} de ${m}</span></div><div class="prog" style="margin:4px 0 0;padding:0;border:0;background:none"><div class="bar"><i style="width:${Math.min(100, v / m * 100)}%"></i></div></div></div>`;
+            const BD = [["Primeira barra", bb >= 1], [`${M.barra} barras (meta do TAF)`, bb >= M.barra], ["Primeira flexão", bf >= 1], ["5 flexões", bf >= 5], [`${M.flex} flexões`, bf >= M.flex], ["Perder 2 kg", loss >= 2], ["10 treinos feitos", allDone() >= 10], ["30 treinos feitos", allDone() >= 30], ["Fez o teste de 2,4 km", tt.length > 0]];
             return `<h2 style="margin-top:6px">Progresso</h2>
  <div class="stats"><div class="stat"><div class="f">${allDone()}</div><small>de ${weekTotal * 8} treinos feitos</small></div>
- <div class="stat"><div class="f">${diff}${pts.length > 1 ? " kg" : ""}</div><small>variação do peso</small></div></div>
- <h2>Peso e dor por semana</h2><div class="card"><div class="wk"><b></b><small>Peso (kg)</small><small>Dor (0–10)</small></div>
- ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => {
-                const x = S.wk[n] || {}; return `<div class="wk"><b class="f" style="font-size:20px">${n}</b>
- <input inputmode="decimal" placeholder="kg" value="${x.peso || ""}" data-f="peso" data-w="${n}" aria-label="Peso semana ${n}">
- <input inputmode="numeric" placeholder="0–10" value="${x.dor || ""}" data-f="dor" data-w="${n}" aria-label="Dor semana ${n}"></div>`
+ <div class="stat"><div class="f">${cp ? Math.round(cd / cp * 100) + "%" : "–"}</div><small>constância até hoje</small></div>
+ <div class="stat"><div class="f">${bb}</div><small>melhor marca em barras</small></div>
+ <div class="stat"><div class="f">${bf}</div><small>melhor marca em flexões</small></div></div>
+ <div class="card" style="padding:6px 14px 10px">${bar("Barras", bb, M.barra)}${bar("Flexões", bf, M.flex)}</div>
+ <h2>Conquistas</h2><div class="card">${BD.map(b => `<div class="bd2 ${b[1] ? "on" : ""}"><i>${b[1] ? "✓" : "○"}</i>${b[0]}</div>`).join("")}</div>
+ <h2>Registro semanal</h2><p class="mut">Toda sexta, depois de aquecer, faça o máximo de barras e de flexões que conseguir (com técnica boa) e anote. A linha 0 é o seu ponto de partida.</p>
+ <div class="card"><div class="wk" style="grid-template-columns:28px repeat(4,1fr)"><b></b><small>Peso kg</small><small>Dor 0–10</small><small>Barras</small><small>Flexões</small></div>
+ ${W.map(n => {
+                const x = S.wk[n] || {}, c = (f, ph, m) => `<input inputmode="${m}" placeholder="${ph}" value="${x[f] || ""}" data-f="${f}" data-w="${n}" aria-label="${f} semana ${n}" style="padding:8px 6px;text-align:center">`;
+                return `<div class="wk" style="grid-template-columns:28px repeat(4,1fr)"><b class="f" style="font-size:20px">${n}</b>${c("peso", "kg", "decimal")}${c("dor", "0–10", "numeric")}${c("barra", "0", "numeric")}${c("flex", "0", "numeric")}</div>`
             }).join("")}</div>
  <div class="card" style="padding:10px 14px">${chart}</div>
+ <p class="mut">Variação do peso: ${diff}${pts.length > 1 ? " kg" : ""}</p>
  <h2>Testes de 2,4 km</h2><div class="card">
  ${[4, 8].map(n => `<div class="wk" style="grid-template-columns:90px 1fr"><b>Semana ${n}</b><input placeholder="tempo (ex.: 13:40)" value="${(S.wk[n] || {}).tempo || ""}" data-f="tempo" data-w="${n}" aria-label="Tempo do teste semana ${n}"></div>`).join("")}</div>
  <p class="mut">Meta: 12:00 (5:00 por km).</p>
- <h2>Configurações</h2><div class="card"><div class="wk" style="grid-template-columns:110px 1fr"><b>Início do plano</b><input type="date" value="${S.start}" data-start aria-label="Data de início"></div></div>
+ <h2>Configurações</h2><div class="card"><div class="wk" style="grid-template-columns:110px 1fr"><b>Início do plano</b><input type="date" value="${S.start}" data-start aria-label="Data de início"></div>
+ <div class="wk" style="grid-template-columns:110px 1fr"><b>Meta de barras</b><input inputmode="numeric" value="${M.barra}" data-meta="barra" aria-label="Meta de barras"></div>
+ <div class="wk" style="grid-template-columns:110px 1fr"><b>Meta de flexões</b><input inputmode="numeric" value="${M.flex}" data-meta="flex" aria-label="Meta de flexões"></div></div>
  <p class="mut">O plano começa sempre numa segunda-feira. Seus dados ficam salvos só neste aparelho.</p>
  <button class="btn" data-reset>Apagar todos os dados</button>`}
 
         function render() {
-            const v = { hoje: viewHoje, semana: viewSemana, treinos: viewTreinos, prog: viewProg }[V.tab], y = window.scrollY;
+            const v = { hoje: viewHoje, semana: viewSemana, treinos: viewTreinos, comida: viewComida, prog: viewProg }[V.tab], y = window.scrollY;
             $("#app").innerHTML = v(); window.scrollTo(0, y);
-            $("#nav").innerHTML = [["hoje", "🏃", "Hoje"], ["semana", "📅", "Semana"], ["treinos", "📋", "Plano"], ["prog", "📈", "Progresso"]].map(t => `<button class="${V.tab == t[0] ? "sel" : ""}" data-tab="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")
+            $("#nav").innerHTML = [["hoje", "🏃", "Hoje"], ["semana", "📅", "Semana"], ["treinos", "📋", "Plano"], ["comida", "🍽️", "Comida"], ["prog", "📈", "Progresso"]].map(t => `<button class="${V.tab == t[0] ? "sel" : ""}" data-tab="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")
         }
 
         document.addEventListener("click", e => {
-            const t = e.target.closest("[data-k],[data-tab],[data-wk],[data-sem],[data-reset],[data-day],[data-open],[data-today]"); if (!t) return;
+            const t = e.target.closest("[data-k],[data-tab],[data-wk],[data-sem],[data-reset],[data-day],[data-open],[data-today],[data-e],[data-food],[data-water],[data-opt]"); if (!t) return;
             const D = t.dataset;
-            if (D.k) { S.done[D.k] = !S.done[D.k]; save() }
+            if (D.e) { S.done[D.e] = !S.done[D.e]; const k = D.s, n = CNT[k] || 0; let all = n > 0; for (let j = 0; j < n; j++)if (!S.done[k + ".e" + j]) all = false; S.done[k] = all; save() }
+            else if (D.k) { const v = !S.done[D.k]; S.done[D.k] = v; for (let j = 0; j < (CNT[D.k] || 0); j++)S.done[D.k + ".e" + j] = v; save() }
+            else if (D.opt !== undefined) { S.food = S.food || {}; const k = iso(today0()); S.food[k] = S.food[k] || {}; S.food[k].o = S.food[k].o || {}; const mi = +D.opt; S.food[k].o[MEAL[mi].k] = (optIdx(mi, S.food[k]) + 1) % 3; save() }
+            else if (D.food) { S.food = S.food || {}; const k = iso(today0()); S.food[k] = S.food[k] || {}; S.food[k][D.food] = !S.food[k][D.food]; save() }
+            else if (D.water) { S.food = S.food || {}; const k = iso(today0()); S.food[k] = S.food[k] || {}; S.food[k].w = Math.max(0, (S.food[k].w || 0) + (+D.water)); save() }
             else if (D.tab) { V = { ...V, tab: D.tab, week: curWeek(), day: todayIdx() }; window.scrollTo(0, 0) }
             else if (D.wk) V.week = +D.wk;
             else if (D.day) V.day = +D.day;
@@ -773,6 +1023,7 @@
         document.addEventListener("change", e => {
             const t = e.target;
             if (t.dataset.f) { const w = t.dataset.w; S.wk[w] = S.wk[w] || {}; S.wk[w][t.dataset.f] = t.value.replace(",", "."); save(); if (t.dataset.f == "peso") render() }
+            else if (t.dataset.meta) { S.meta[t.dataset.meta] = Math.max(1, parseInt(t.value) || 1); save(); render() }
             else if (t.dataset.start !== undefined && t.value) { S.start = iso(monday(parse(t.value))); save(); V.week = curWeek(); render() }
         });
         render();
